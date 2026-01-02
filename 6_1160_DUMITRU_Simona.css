@@ -1,0 +1,359 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    padding: 0;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+    overflow: hidden;
+}
+
+.menu {
+    display: flex;
+    gap: 10px;
+    padding: 15px 20px;
+    background-color: #1a1a1a;
+    border-radius: 0;
+    border: 3px solid #000000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    min-height: 50px;
+}
+
+.tool-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 2px solid #3498db;
+    background-color: #ffffff;
+    color: #3498db;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 1;
+    min-width: fit-content;
+}
+
+.tool-btn:hover {
+    background-color: #3498db;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.tool-btn.active {
+    background-color: #3498db;
+    color: white;
+}
+
+.delete-btn {
+    border-color: #e74c3c;
+    color: #e74c3c;
+}
+
+.delete-btn:hover {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.undo-btn {
+    border-color: #9b59b6;
+    color: #9b59b6;
+}
+
+.undo-btn:hover {
+    background-color: #9b59b6;
+    color: white;
+}
+
+.clear-btn {
+    border-color: #e74c3c;
+    color: #e74c3c;
+    margin-left: auto;
+}
+
+.clear-btn:hover {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.save-btn {
+    border-color: #27ae60;
+    color: #27ae60;
+}
+
+.save-btn:hover {
+    background-color: #27ae60;
+    color: white;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.control-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+#colorPicker {
+    width: 50px;
+    height: 40px;
+    border: 2px solid #3498db;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#thicknessPicker {
+    width: 150px;
+    cursor: pointer;
+}
+
+#thicknessValue {
+    font-weight: bold;
+    color: #ffffff;
+    min-width: 30px;
+}
+
+.delete-btn {
+    border-color: #f39c12;
+    color: #f39c12;
+}
+
+.delete-btn:hover {
+    background-color: #f39c12;
+    color: white;
+}
+
+.delete-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.undo-btn {
+    border-color: #9b59b6;
+    color: #9b59b6;
+}
+
+.undo-btn:hover {
+    background-color: #9b59b6;
+    color: white;
+}
+
+.undo-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.selected {
+    filter: drop-shadow(0 0 5px #2ecc71);
+    stroke: #2ecc71 !important;
+}
+
+.curve-point {
+    fill: #e74c3c;
+    r: 4;
+    cursor: pointer;
+}
+
+.curve-point:hover {
+    r: 5;
+}
+
+.curve-point.dragging {
+    fill: #f39c12;
+    r: 6;
+}
+
+#canvas {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: #ffffff;
+    border-radius: 0;
+    box-shadow: none;
+    cursor: crosshair;
+    flex: 1;
+}
+
+#canvas.idle-cursor {
+    cursor: default;
+}
+
+/* Responsive Design - Large screens (> 1400px) */
+@media (min-width: 1400px) {
+    .menu {
+        padding: 15px 20px;
+        gap: 15px;
+    }
+    
+    .tool-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    .control-group label {
+        font-size: 14px;
+    }
+    
+    #thicknessPicker {
+        width: 150px;
+    }
+}
+
+/* Medium screens (1024px - 1400px) */
+@media (max-width: 1399px) {
+    .menu {
+        padding: 12px 15px;
+        gap: 10px;
+    }
+    
+    .tool-btn {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+    
+    .control-group label {
+        font-size: 12px;
+    }
+    
+    #thicknessPicker {
+        width: 120px;
+    }
+    
+    #colorPicker {
+        width: 40px;
+        height: 35px;
+    }
+}
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 1023px) {
+    .menu {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    
+    .tool-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    
+    .control-group {
+        gap: 5px;
+    }
+    
+    .control-group label {
+        font-size: 11px;
+        display: none;
+    }
+    
+    #thicknessPicker {
+        width: 100px;
+    }
+    
+    #colorPicker {
+        width: 35px;
+        height: 32px;
+    }
+}
+
+/* Small screens (480px - 768px) */
+@media (max-width: 767px) {
+    .menu {
+        padding: 8px 10px;
+        gap: 6px;
+        flex-wrap: wrap;
+        min-height: auto;
+    }
+    
+    .tool-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+    
+    .control-group {
+        gap: 4px;
+    }
+    
+    .control-group label {
+        display: none;
+    }
+    
+    #thicknessPicker {
+        width: 80px;
+    }
+    
+    #colorPicker {
+        width: 32px;
+        height: 28px;
+    }
+    
+    .clear-btn {
+        margin-left: auto;
+    }
+}
+
+/* Extra small screens (< 480px) */
+@media (max-width: 479px) {
+    .menu {
+        padding: 6px 8px;
+        gap: 4px;
+        flex-wrap: wrap;
+        min-height: auto;
+    }
+    
+    .tool-btn {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+    
+    .control-group {
+        gap: 3px;
+    }
+    
+    .control-group label {
+        display: none;
+    }
+    
+    #thicknessPicker {
+        width: 60px;
+    }
+    
+    #colorPicker {
+        width: 28px;
+        height: 24px;
+    }
+    
+    .clear-btn {
+        margin-left: auto;
+    }
+    
+    #thicknessValue {
+        font-size: 10px;
+        min-width: 20px;
+    }
+}
